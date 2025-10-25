@@ -1,0 +1,152 @@
+===============================================
+ПОДРОБНАЯ ИНСТРУКЦИЯ
+===============================================
+
+ОПИСАНИЕ ПРОЕКТА:
+Это игровая платформа с различными играми (Tower, Dice, Roulette, Mines, X50) 
+с поддержкой криптовалютных депозитов, админ-панелью и Telegram ботом.
+
+1. ОБНОВЛЕНИЕ СИСТЕМЫ:
+sudo apt update && sudo apt upgrade -y
+
+2. УСТАНОВКА NGNIXX:
+sudo apt update -y && sudo apt install nginx && sudo systemctl start nginx && sudo systemctl enable nginx
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d yourdomain.com -d yourdomain.com
+
+3. УСТАНОВКА PHP 8.0+:
+sudo apt install software-properties-common -y
+sudo add-apt-repository ppa:ondrej/php -y
+sudo apt update
+sudo apt install php8.0 php8.0-mysql php8.0-curl php8.0-gd php8.0-mbstring php8.0-xml php8.0-zip -y
+
+4. УСТАНОВКА MYSQL:
+sudo apt install mysql-server -y
+sudo mysql_secure_installation
+
+5. УСТАНОВКА NODE.JS И NPM:
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install nodejs -y
+
+6. УСТАНОВКА PM2:
+sudo npm install -g pm2
+
+НАСТРОЙКА БАЗЫ ДАННЫХ:
+===============================================
+
+1. ПОДКЛЮЧЕНИЕ К MYSQL:
+mysql -u root -p
+
+2. СОЗДАНИЕ БАЗЫ ДАННЫХ:
+CREATE DATABASE bots CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+exit
+
+3. ИМПОРТ СТРУКТУРЫ БАЗЫ ДАННЫХ:
+mysql -u root -p bots < bots.sql
+
+4. СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ БД (РЕКОМЕНДУЕТСЯ):
+mysql -u root -p
+CREATE USER 'gameuser'@'localhost' IDENTIFIED BY 'your_secure_password';
+GRANT ALL PRIVILEGES ON bots.* TO 'gameuser'@'localhost';
+GRANT ALL PRIVILEGES ON bot.* TO 'gameuser'@'localhost';
+FLUSH PRIVILEGES;
+exit
+
+ЗАГРУЗКА И НАСТРОЙКА ФАЙЛОВ:
+===============================================
+
+1. КОПИРОВАНИЕ ФАЙЛОВ:
+# Скопируйте все файлы проекта в /var/www/html/
+# Убедитесь, что структура папок сохранена
+
+3. НАСТРОЙКА ПРАВ ДОСТУПА:
+sudo chown -R www-data:www-data /var/www/html
+sudo chmod -R 755 /var/www/html
+sudo chmod -R 777 /var/www/html/avatars
+sudo chmod -R 777 /var/www/html/cpa_9379/admin_errors.log
+
+НАСТРОЙКА NGNIX:
+===============================================
+
+1. ЗАМЕНИТЕ СВОЙ DAFAULT В NGNIX:
+
+НАСТРОЙКА NODE.JS ПРИЛОЖЕНИЯ:
+===============================================
+
+1. ПЕРЕХОД В ДИРЕКТОРИЮ NODE.JS ПРИЛОЖЕНИЯ:
+cd /var/www/html/starter
+
+2. УСТАНОВКА ЗАВИСИМОСТЕЙ:
+npm install
+
+3. НАСТРОЙКА ПЕРЕМЕННЫХ ОКРУЖЕНИЯ:
+app.racefixed.js
+tg_bot.js
+# Добавьте необходимые переменные окружения
+
+4. ЗАПУСК ПРИЛОЖЕНИЯ ЧЕРЕЗ PM2:
+pm2 start app.racefixed.js --name "gameplatform"
+pm2 save
+pm2 startup
+
+НАСТРОЙКА КОНФИГУРАЦИОННЫХ ФАЙЛОВ:
+===============================================
+
+1. НАСТРОЙКА ПОДКЛЮЧЕНИЯ К БД (html/api/con_main.php):
+- Измените $bd_login, $bd_pass, $bd_name на ваши данные
+
+2. НАСТРОЙКА АДМИН-ПАНЕЛИ (html/cpa_9379/config.php):
+- Измените DB_HOST, DB_USER, DB_PASS, DB_NAME
+- Измените SALT на уникальное значение
+- Настройте домен в CSP заголовках
+
+3. НАСТРОЙКА TELEGRAM БОТА (www/starter/tg_bot.js):
+- Добавьте токен бота
+- Настройте webhook URL
+
+НАСТРОЙКА SSL СЕРТИФИКАТА:
+===============================================
+
+НАСТРОЙКА КРИПТОВАЛЮТНЫХ ПЛАТЕЖЕЙ:
+===============================================
+
+1. НАСТРОЙКА CRYPTOBOT:
+- Зарегистрируйтесь на cryptobot.org
+- Получите API ключи
+- Настройте webhook URL: https://your-domain.com/api/deposit_cryptobot2349823sdfg.php
+
+2. НАСТРОЙКА ДРУГИХ ПЛАТЕЖНЫХ СИСТЕМ:
+- Настройте API ключи в соответствующих файлах
+- Проверьте webhook URL
+
+ПРОВЕРКА РАБОТОСПОСОБНОСТИ:
+===============================================
+
+1. ПРОВЕРКА APACHE:
+sudo systemctl status ngnix
+
+2. ПРОВЕРКА MYSQL:
+sudo systemctl status mysql
+
+3. ПРОВЕРКА NODE.JS:
+pm2 status
+pm2 logs gameplatform
+
+4. ПРОВЕРКА ВЕБАПП:
+- Откройте https://your-domain.com
+- Проверьте все игры
+- Проверьте админ-панель: https://your-domain.com/cpa_9379/
+
+РЕШЕНИЕ ПРОБЛЕМ:
+===============================================
+
+1. ОШИБКА ПОДКЛЮЧЕНИЯ К БД:
+- Проверьте настройки в con_main.php
+- Убедитесь, что MySQL запущен
+
+2. ОШИБКИ NODE.JS:
+- Проверьте pm2 logs gameplatform
+- Перезапустите: pm2 restart gameplatform
+
+УДАЧНОЙ УСТАНОВКИ!
+
